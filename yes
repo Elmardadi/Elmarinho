@@ -1,0 +1,156 @@
+{% schema %}
+{
+  "name": "HTL Home Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Fyrirsögn yfir mynd",
+      "default": "Við auðveldum daglegt líf"
+    },
+    {
+      "type": "text",
+      "id": "hero_subheading",
+      "label": "Undirfyrirsögn",
+      "default": "Hjálpartæki, leiga og sérvörur sem bæta lífsgæði — með hlýju og áreiðanleika."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Bakgrunnsmynd Hero"
+    },
+    {
+      "type": "collection_list",
+      "id": "featured_collections",
+      "label": "Vöruflokkar"
+    }
+  ],
+  "presets": [
+    {
+      "name": "HTL forsíða",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="htl-home">
+  <div class="hero" style="background-image: url({{ section.settings.hero_image | image_url: width: 1800 }});">
+      <div class="hero-content">
+          <h1>{{ section.settings.hero_heading }}</h1>
+          <p>{{ section.settings.hero_subheading }}</p>
+          <div class="hero-buttons">
+              <a href="/collections/hjalpartaeki-leiga" class="btn btn-main">Skoða hjálpartæki</a>
+              <a href="/collections/allar-vorur" class="btn btn-light">Versla vörur</a>
+          </div>
+      </div>
+  </div>
+
+  <div class="collections">
+    {% for coll in section.settings.featured_collections %}
+      <div class="collection-item">
+        <a href="{{ coll.url }}">
+          <div class="collection-image">
+            {{ coll.image | image_url: width: 600 | image_tag }}
+          </div>
+          <h3>{{ coll.title }}</h3>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="info-banner">
+    <div>
+      <h3>🚚 Sending á höfuðborgarsvæðinu</h3>
+      <p>Afhending og sækja vörur – 6.000 kr hvora leið.</p>
+    </div>
+    <div>
+      <h3>🕓 Opnunartímar</h3>
+      <p>Mán–Fös: 09:00–15:00</p>
+    </div>
+    <div>
+      <h3>☎️ Neyðarþjónusta</h3>
+      <p>Hringdu í 664‑2240 utan vinnutíma (6.000 kr þjónusta).</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.htl-home .hero {
+  color: #fff;
+  background-size: cover;
+  background-position: center;
+  padding: 100px 20px;
+  text-align: center;
+  position: relative;
+}
+.htl-home .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+}
+.htl-home .hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.htl-home h1 {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+}
+.htl-home p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn-main { background-color: #3BAA58; color: white; }
+.btn-main:hover { background-color: #2b8743; }
+.btn-light { background-color: white; color: #3BAA58; margin-left: 10px; }
+
+.collections {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  padding: 60px 5%;
+  background: #fafafa;
+}
+.collection-item {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+.collection-item:hover { transform: translateY(-4px); }
+.collection-item h3 {
+  color: #3BAA58;
+  padding: 15px;
+  font-size: 1.1rem;
+}
+
+.info-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background-color: #3BAA58;
+  color: white;
+  text-align: center;
+  padding: 2rem 10%;
+}
+.info-banner div {
+  flex: 1 1 220px;
+  margin: 1rem;
+}
+@media (max-width: 700px) {
+  .htl-home h1 { font-size: 1.9rem; }
+  .btn { margin-top: 8px; display: block; }
+}
+</style>
